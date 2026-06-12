@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Sort vs Selection Sort</title>
+<style>
+body{font-family:Arial,sans-serif;margin:20px;background:#f5f9ff}
+h1,h2{color:#0b5ed7}
+.section{background:white;padding:15px;margin:15px 0;border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:8px;text-align:left}
+.box{display:inline-block;width:55px;height:55px;line-height:55px;margin:4px;
+background:#87ceeb;border-radius:8px;font-weight:bold;font-size:20px}
+.compare{background:orange}
+.swap{background:#ff6b6b;color:white}
+.sorted{background:#7b68ee;color:white}
+button{padding:8px 14px;margin:4px}
+</style>
+</head>
+<body>
+
+<h1>Bubble Sort vs Selection Sort</h1>
+
+<div class="section">
+<h2>Definitions</h2>
+<p><b>Bubble Sort:</b> Repeatedly compares neighbouring numbers and swaps them if they are in the wrong order.</p>
+<p><b>Selection Sort:</b> Repeatedly finds the smallest number from the unsorted part and places it in its correct position.</p>
+</div>
+
+<div class="section">
+<h2>Key Features</h2>
+<ul>
+<li>Bubble Sort: Easy to understand, many swaps.</li>
+<li>Selection Sort: Fewer swaps, combines searching and sorting.</li>
+<li>Both are comparison-based sorting algorithms.</li>
+<li>Both produce the same sorted result.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Differences</h2>
+<table>
+<tr><th>Feature</th><th>Bubble Sort</th><th>Selection Sort</th></tr>
+<tr><td>Main Idea</td><td>Swap neighbours</td><td>Find minimum element</td></tr>
+<tr><td>Swaps</td><td>Many</td><td>Fewer</td></tr>
+<tr><td>First Element Fixed</td><td>Largest reaches end first</td><td>Smallest reaches front first</td></tr>
+<tr><td>Teaching Focus</td><td>Swapping</td><td>Searching + Sorting</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>Compare Both Algorithms</h2>
+<input id="arr" value="64,25,12,22,11" size="40">
+<br><br>
+<button onclick="start()">Create Array</button>
+<button onclick="bubbleStep()">Bubble Step</button>
+<button onclick="selectionStep()">Selection Step</button>
+
+<h3>Bubble Sort</h3>
+<div id="bubble"></div>
+<div id="bubbleMsg"></div>
+
+<h3>Selection Sort</h3>
+<div id="selection"></div>
+<div id="selectionMsg"></div>
+</div>
+
+<script>
+let b=[],s=[];
+let bi=0,bj=0;
+let si=0,sj=1,smin=0;
+
+function draw(id,arr,active=-1,min=-1){
+ let out="";
+ arr.forEach((n,i)=>{
+   let cls="box";
+   if(i===active) cls+=" compare";
+   if(i===min) cls+=" swap";
+   out+=`<div class="${cls}">${n}</div>`;
+ });
+ document.getElementById(id).innerHTML=out;
+}
+
+function start(){
+ let arr=document.getElementById('arr').value.split(',').map(x=>parseInt(x.trim())).filter(x=>!isNaN(x));
+ b=[...arr]; s=[...arr];
+ bi=0; bj=0;
+ si=0; sj=1; smin=0;
+ draw('bubble',b);
+ draw('selection',s);
+ document.getElementById('bubbleMsg').innerHTML='Ready';
+ document.getElementById('selectionMsg').innerHTML='Ready';
+}
+
+function bubbleStep(){
+ if(bi>=b.length-1) return document.getElementById('bubbleMsg').innerHTML='Completed';
+ if(bj>=b.length-bi-1){ bj=0; bi++; }
+ else{
+   if(b[bj]>b[bj+1]){
+      [b[bj],b[bj+1]]=[b[bj+1],b[bj]];
+      document.getElementById('bubbleMsg').innerHTML='Swapped neighbours';
+   }else{
+      document.getElementById('bubbleMsg').innerHTML='No swap needed';
+   }
+   draw('bubble',b,bj);
+   bj++;
+ }
+}
+
+function selectionStep(){
+ if(si>=s.length-1) return document.getElementById('selectionMsg').innerHTML='Completed';
+
+ if(sj<s.length){
+   if(s[sj]<s[smin]) smin=sj;
+   draw('selection',s,sj,smin);
+   document.getElementById('selectionMsg').innerHTML='Searching for minimum';
+   sj++;
+ }else{
+   [s[si],s[smin]]=[s[smin],s[si]];
+   draw('selection',s,si,smin);
+   document.getElementById('selectionMsg').innerHTML='Placed minimum at correct position';
+   si++;
+   smin=si;
+   sj=si+1;
+ }
+}
+
+start();
+</script>
+</body>
+</html>
